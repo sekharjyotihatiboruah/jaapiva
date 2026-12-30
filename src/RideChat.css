@@ -1,0 +1,14 @@
+button.jc-button {display:flex;align-items:center;justify-content:center;gap:8px;background:var(--soft);color:var(--tea);padding:11px;border:1px solid var(--line);border-radius:14px;width:100%;min-height:46px;font-size:15px;font-weight:750;margin:10px 0;position:relative;overflow:hidden}
+.jc-button b {background:var(--tea);color:var(--card);padding:3px 7px;border-radius:10px;font-size:12px}
+.jc-note {font-size:13px;background:var(--soft);color:var(--tea);padding:12px;border-radius:12px;margin:0 0 14px}
+.jc-log {display:flex;flex-direction:column;gap:10px;min-height:32dvh;justify-content:flex-end}
+.jc-log>div {align-self:flex-start;max-width:85%;padding:10px 13px;background:var(--soft);border-radius:16px 16px 16px 3px;overflow-wrap:anywhere;line-height:1.4}
+.jc-log>div.jc-mine {align-self:flex-end;background:var(--btn);color:var(--on);border-radius:16px 16px 3px}
+.jc-log small {display:block;font-size:11px;opacity:.84;margin-top:4px}
+.jc-type {display:grid;grid-template-columns:minmax(0,1fr) 76px;gap:8px}
+.jc-type input {font-size:16px;min-width:0;width:100%}
+.jc-type button {min-height:46px;padding:6px}
+.jr-sheet:has(.jc-type) h2 {overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(prefers-reduced-motion:no-preference){
+ .jc-button::after {content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,#58bb8740,transparent 70%);pointer-events:none;animation:shine 5.8s infinite}
+}

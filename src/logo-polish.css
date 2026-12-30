@@ -1,0 +1,28 @@
+/* Keep a visible gold edge on the framed wordmark, even between pulses. */
+img.wm[src$="/jaapiva-logo.png"] {
+  outline: 1px solid #dca64e;
+  outline-offset: 2px;
+}
+
+img.wm {
+  filter: drop-shadow(0 1px 5px rgba(202, 133, 29, 0.5));
+  animation: jaapiva-wordmark-glow 5s ease-in-out infinite;
+}
+
+@keyframes jaapiva-wordmark-glow {
+  0%, 65%, 100% {
+    filter: drop-shadow(0 1px 5px rgba(202, 133, 29, 0.5));
+    transform: translateY(0);
+  }
+
+  28% {
+    filter: drop-shadow(0 1px 11px rgba(225, 156, 36, 0.85));
+    transform: translateY(-2px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  img.wm {
+    animation: none;
+  }
+}

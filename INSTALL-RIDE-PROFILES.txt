@@ -1,0 +1,30 @@
+Jaapiva | Ride profiles | Step 30
+
+1. Back up your src folder. This update is based on Jaapiva(1).zip.
+   Copy the included src and supabase folders into C:\Projects\Jaapiva.
+   Merge the folders and replace the matching files only. Keep all other files.
+2. Supabase > SQL Editor > New query. Run the entire file
+   supabase/migrations/jaapiva-step30-ride-profiles.sql once.
+   This assumes your existing step 29 identity photos setup is active.
+   The update does not change existing ID photo access or booking permissions.
+3. In CMD run npm run dev. No new dependencies or environment keys are needed.
+4. Host > Your profile > Verification Centre > Vehicles.
+   For a verified vehicle, choose Preview before sharing. Check the number plate
+   and surroundings before enabling Share on ride profiles. Sharing starts off.
+   Use Stop sharing photo to prevent new profile downloads. This cannot erase
+   copies people already saved. If the front photo changes, opt in again.
+5. Test with two different accounts. Post a future ride with an available seat.
+   Traveller > Find Ride > tap the Host avatar or View profile. Check the right
+   vehicle, enlarge a photo, go back and send a request. Host > My Rides >
+   pending request > View profile. Also try Ride Details, My Trips and Back.
+   Check with sharing turned off and after completing or cancelling the ride.
+
+Name, avatar and bio come from Profile. Approved portrait and full-length
+photos come from the existing consented identity flow. Both must be present
+under step 29. The ID badge requires verified identity. Vehicle photos appear
+only on the Host side of a ride and require the current verified front photo
+in the Jaapiva vehicle-front upload format. A Traveller's unrelated vehicles
+are never listed. Ratings and recent reviews use existing review records.
+
+For a production web build use npm run build after local checks.
+This patch does not publish anything or replace an installed APK.

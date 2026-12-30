@@ -1,0 +1,86 @@
+.sponsored-card {
+  margin: 14px 0 20px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+.sponsored-copy, .sponsored-action { padding: 12px 14px; }
+.sponsored-copy h3 { margin: 6px 0 2px; }
+.sponsored-copy p { color: var(--mute); overflow-wrap: anywhere; }
+.sponsored-label {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 12px;
+  background: var(--soft);
+  color: var(--tea);
+  font-size: .75rem;
+  font-weight: 750;
+}
+.sponsored-banner {
+  display: block;
+  width: 100%;
+  max-height: 280px;
+  object-fit: contain;
+  background: var(--bg);
+}
+.sponsored-banner[hidden] { display: none; }
+.sponsored-action a { display: inline-block; max-width: 100%; text-decoration: none; }
+.sponsored-fields {
+  display: grid;
+  gap: 12px;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+.sponsored-fields input, .sponsored-fields select { min-width: 0; }
+.sponsored-campaign { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.sponsored-campaign > div { flex: 1 1 160px; overflow-wrap: anywhere; }
+
+.sponsored-stats { margin-bottom: 14px; }
+.sponsored-stats-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 8px;
+}
+.sponsored-stats-controls label { flex: 1 1 120px; }
+.sponsored-stats-controls .outline { min-height: 42px; }
+.sponsored-stats-summary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+}
+.sponsored-stats-summary > div {
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px;
+}
+.sponsored-stats-summary dt { font-size: .78rem; color: var(--mute); }
+.sponsored-stats-summary dd {
+  color: var(--tea);
+  font-size: 1.55rem;
+  font-weight: 800;
+  margin: 2px 0 0;
+  overflow-wrap: anywhere;
+}
+.sponsored-stats-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-size: .82rem;
+}
+.sponsored-stats-table th, .sponsored-stats-table td {
+  border-bottom: 1px solid var(--line);
+  padding: 8px 4px;
+  text-align: end;
+  overflow-wrap: anywhere;
+}
+.sponsored-stats-table th:first-child { width: 50%; text-align: start; }
+.sponsored-stats-table th:nth-child(2) { width: 19%; }
+.sponsored-stats-table small { display: block; color: var(--mute); font-weight: 400; }
+.sponsored-stats-table td { font-variant-numeric: tabular-nums; }

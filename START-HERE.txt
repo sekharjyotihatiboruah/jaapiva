@@ -1,0 +1,24 @@
+Jaapiva • My Trips and booking chat
+Patch for the Jaapiva 1.1 project with the Ride Shine and Host Badge updates.
+
+1. Copy the existing project to a backup. Merge the included src folder into the project root alongside package.json. Replace matching files only. Do not delete the rest of src. If your copy has more recent edits to these files, merge those edits before building.
+2. Run npm run build from the existing installed project. Test with a separate Supabase project first if available.
+3. In the correct Jaapiva Supabase project, open SQL Editor > New query. Paste and run the entire supabase/migrations/jaapiva-step30-ride-chat.sql as the database owner. Copying the SQL file into a folder does not run it. This is a single transaction. If an error appears, roll back the transaction, resolve the error and run the complete file again before release.
+4. Coordinate the SQL change with the release. It immediately revokes the public get_contact function for ordinary users, including old APKs. Install the new build for both Host and Traveller. Numbers already shared cannot be retracted. Do not restore the old lookup when troubleshooting.
+5. In Windows Command Prompt from the project root, run
+   npm run android:sync
+   cd android
+   gradlew.bat assembleDebug
+   The test APK is at app\build\outputs\apk\debug\app-debug.apk inside android.
+   For public distribution use your usual signed release process. Publish the updated web build too if you serve web users.
+
+Check with two test accounts
+- Before acceptance, neither person should have a messaging action.
+- Accept the booking. Traveller opens My trips > Accepted > Message Host. Host opens the accepted Traveller row in ride details > Message Traveller. Send messages in both directions. Check the correct conversation for each booking, the keyboard, close/reopen, and offline recovery.
+- A second Traveller must not see the first Traveller's chat. On completion or cancellation, the next chat check should block access.
+- Confirm no ride contact number appears. Emergency 112 and voluntary trip sharing with trusted contacts remain separate.
+
+Limits
+- Open chats poll every 4 seconds. Visible message buttons check for unread chats every 20 seconds. No background push alerts for chat. The latest 100 messages are displayed. Database administrators can access stored text. Chat is not end-to-end encrypted. Closing access does not erase the stored conversation. Booking or profile deletion cascades to chat rows.
+- The filter blocks messages with 10 or more ASCII digits or common WhatsApp/call links. It may reject other long numbers and cannot prevent someone deliberately sharing contact details, including via other fields. Keep PINs out of chat.
+- Tested with simulated browser data and an isolated PostgreSQL-compatible database. Live Supabase and Android device verification still required.

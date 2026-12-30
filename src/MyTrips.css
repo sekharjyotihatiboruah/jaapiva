@@ -1,0 +1,31 @@
+.jt-tabs {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:14px 0}
+.jt-tabs button {grid-column:span 2;min-height:44px;border:1px solid var(--line);border-radius:15px;color:var(--ink);background:var(--card);padding:4px 1px;font-size:13px;font-weight:650}
+.jt-tabs button:nth-child(n+4){grid-column:span 3}
+.jt-tabs button[aria-pressed=true]{background:var(--btn);color:var(--on)}
+.jt-tabs b {font-size:12px;opacity:.9;padding:2px}
+.jt .ride.jt-card{padding:15px;border-radius:22px;container-type:inline-size;overflow-wrap:anywhere}
+.jt .top{flex-wrap:wrap;font-size:14px}
+.jt .route{font-size:20px;line-height:1.3;margin:12px 0;color:var(--ink);font-weight:800;letter-spacing:-.4px}
+.jt-progress {list-style:none;display:flex;justify-content:space-between;margin:17px -6px;padding:0}
+.jt-progress li{width:25%;text-align:center;font-size:12px;color:var(--mute);position:relative}
+.jt-progress i{display:grid;place-items:center;border-radius:50%;width:20px;height:20px;margin:0 auto 6px;background:var(--soft);border:2px solid var(--line);font-style:normal;font-weight:bold}
+.jt-progress li+li:before{content:"";position:absolute;top:9px;height:2px;width:calc(100% - 24px);right:calc(50% + 12px);background:var(--line)}
+.jt-progress li.reached{color:var(--tea);font-weight:700}
+.jt-progress li.reached i,.jt-progress li.reached:before{background:var(--btn);border-color:var(--btn);color:var(--on)}
+.jt-progress li[aria-current] i{outline:3px solid var(--soft)}
+.jt-host{display:flex;align-items:center;gap:10px;padding:12px 0 4px;border-top:1px dashed var(--line)}
+.jt-host small,.jt-host>span:last-child{display:block;color:var(--mute);font-size:13px}
+.jt-host>span:last-child{margin-left:auto;white-space:nowrap}
+.jt-host strong{display:inline-flex;align-items:center;gap:4px;font-size:15px}
+.jt-host svg{flex:none}
+.jt .fee-boarding{border:1px solid var(--line);border-radius:16px;padding:10px;background:var(--soft);margin:10px 0}
+.jt .fee-boarding button{min-height:46px;width:100%;margin:0;background:var(--card);color:var(--tea)}
+.jt .jt-links{display:flex;align-items:center;justify-content:space-around;flex-wrap:wrap;gap:3px;margin-top:6px}
+.jt-links>button.ride-action{width:auto;flex:1 1 auto;border:0;background:transparent;padding:4px 2px;font-size:13px;min-height:44px}
+.jt-links form,.jt-links .msg{width:100%}
+@container(max-width:295px){.jt-progress li{font-size:10.5px}.jt-links>button.ride-action{font-size:12px}}
+@media(max-width:360px){.jt-tabs button{font-size:12px}}
+/* Reserve space in the Traveller bar for switching modes. */
+.nav:has(+ .mode-switch-wrap .mode-switch-dost) .navin {padding-right:98px}
+.nav+.mode-switch-wrap:has(.mode-switch-dost){bottom:calc(11px + env(safe-area-inset-bottom,0px));right:max(12px,calc((100vw - 560px)/2 + 10px))}
+.nav+.mode-switch-wrap .mode-switch-dost{min-height:44px;box-shadow:0 3px 0 #0d3625}

@@ -1,0 +1,49 @@
+.ride.jrc {padding:15px;border-radius:21px;overflow-wrap:anywhere;container-type:inline-size}
+.jrc-time,.jrc-trip,.jrc-host,.jrc-info,.jrc-actions {display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.jrc-time {font-weight:750;font-size:15px}
+.jrc-time span {color:#81470a;background:#fff1d5;border-radius:10px;padding:6px 8px;font-size:12px;font-weight:650}
+.jrc-trip {margin:14px 0;flex-wrap:nowrap}
+.jrc-route {flex:1;list-style:none;margin:0;padding:0 0 0 23px;min-width:0}
+.jrc-route li {position:relative;font-size:14px;color:var(--mute);line-height:1.35}
+.jrc-route li+li {margin-top:7px}
+.jrc-route li.endpoint {font-size:19px;color:var(--ink);font-weight:750;letter-spacing:-.5px}
+.jrc-route li:not(:last-child)::before {content:"";position:absolute;left:-17px;top:.7em;height:calc(100% + 7px);border-left:2px dotted var(--tea)}
+.jrc-route li::after {content:"";position:absolute;left:-22px;top:calc(.675em - 6px);width:12px;height:12px;box-sizing:border-box;background:var(--card);border:2px solid var(--mute);border-radius:50%}
+.jrc-route li.endpoint::after {border:3px solid var(--tea)}
+.jrc-route li.endpoint~li.endpoint::after {border-radius:50% 50% 0;transform:rotate(45deg)}
+.jrc-price {text-align:right;font-size:23px;font-weight:800;max-width:42%}
+.jrc-price small,.jrc-host small {display:block;font-size:13px;color:var(--mute);font-weight:500}
+.jrc-host {border-top:1px dashed var(--line);padding:12px 0}
+.jrc-host button {background:none;color:var(--ink);border:none;text-align:left;padding:0;display:flex;align-items:center;gap:9px;flex:1 1 158px;min-width:0;font-size:15px}
+.jrc-host button>:first-child {flex-shrink:0}
+.jrc-info {background:var(--soft);border-radius:12px;color:var(--tea);padding:9px;gap:6px;font-size:13px}
+.jrc-info strong {flex:0 1 auto}
+.jrc-host button>span:last-child {min-width:0}
+.jrc-host strong {display:inline-flex;align-items:center;gap:5px;max-width:100%;text-align:left}
+.jrc-host .jrc-id {display:inline-block;width:18px;height:18px;flex:none;color:#137f52}
+.jrc-actions {margin-top:14px}
+.jrc-actions>* {flex:1 1 104px;text-align:center}
+.jrc-actions a,.jrc-actions button.primary,.jrc-actions button.outline {min-height:48px;margin:0;padding:10px 4px;display:flex;align-items:center;justify-content:center;gap:4px;border-radius:14px;font-size:14px;font-weight:700;line-height:1.25}
+.jrc-actions a {border:1px solid var(--tea);text-decoration:none;color:var(--tea)}
+.jrc-actions button.primary {flex:1.25 1 126px}
+.jrc-actions a:active {transform:scale(.98)}
+.jrc-actions a:focus-visible {outline:3px solid var(--tea);outline-offset:2px}
+@container (max-width:285px) {
+  .jrc-time,.jrc-actions button.primary,.jrc-actions a {font-size:13px}
+  .jrc-time span {font-size:11px}
+}
+.jrc-actions a.jrc-gloss,button.jrc-gloss {position:relative;overflow:hidden;isolation:isolate}
+@keyframes jaapivaSweep {
+  0% {transform:translateX(-120%) skewX(-22deg)}
+  24%,100% {transform:translateX(440%) skewX(-22deg)}
+}
+.jrc-actions a.jrc-gloss::after,button.jrc-gloss:not(:disabled)::after {
+  content:"";position:absolute;inset:-50% auto -50% -12%;width:36%;height:200%;pointer-events:none;
+  background:linear-gradient(90deg,transparent,#ffffff57,transparent);
+  animation:jaapivaSweep 5.8s ease-in-out infinite both;
+}
+.jrc-actions a.jrc-gloss::after,.jrc-actions button.outline.jrc-gloss::after {background:linear-gradient(90deg,transparent,#47ba8c50,transparent);animation-delay:1.5s}
+button.jrc-gloss:disabled::after {display:none}
+@media(prefers-reduced-motion:reduce){
+  .jrc-actions a.jrc-gloss::after,button.jrc-gloss:not(:disabled)::after {display:none;animation:none}
+}

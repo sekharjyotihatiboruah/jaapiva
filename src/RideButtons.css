@@ -1,0 +1,35 @@
+button.ride-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 9px 12px;
+  margin: 0;
+  width: 100%;
+  border-radius: 14px;
+  line-height: 1.3;
+}
+button.ride-action svg { flex-shrink: 0; }
+button.ride-action.ride-card-cancel {
+  color: var(--red);
+  border-color: currentColor;
+}
+button.ride-action.ride-card-report {
+  color: var(--tea);
+  border-color: currentColor;
+}
+button.ride-action:focus-visible { outline: 3px solid var(--tea); outline-offset: 3px; }
+button.ride-action:disabled { opacity: .55; cursor: default; }
+.ride-card-controls .ride-action.ride-card-cancel { width: auto; flex-basis: auto; }
+.ride-card-controls .ride-action.ride-card-details { width: auto; flex-basis: auto; }
+.ride-card-controls .msg { flex-basis: 100%; }
+.ride > .ride-action, .ride > .ride-card-controls, .ride-notice-action { margin-top: 8px; }
+.oactions button.ride-action { flex: 1.5 1 168px; border: 1px solid #ffffff80; }
+.oactions button.ride-action:focus-visible { outline-color: white; }
+@media (prefers-reduced-motion: reduce) {
+  button.primary.cta.ride-action::after { animation: none; }
+}
+.ride-card-controls > button.ride-action.primary,
+.ride-notice-action > button.ride-action.primary { margin: 0; }
+.oactions button.ride-action.primary { flex-basis: 196px; }

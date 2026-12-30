@@ -1,0 +1,66 @@
+.ride-path {
+  --marker: var(--tea);
+  --gap: 7px;
+  display: block;
+  flex: 1;
+  min-width: 0;
+  max-width: 100%;
+  padding-left: 23px;
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.ride-path .ride-path-stop {
+  position: relative;
+  display: block;
+  color: var(--ink);
+  font-size: 19px;
+  font-weight: 750;
+  line-height: 1.35;
+  letter-spacing: -.5px;
+}
+.ride-path-small { --gap: 5px; }
+.ride-path-small .ride-path-stop { font-size: 15px; letter-spacing: -.15px; }
+.ride-path .ride-path-stop[data-point="via"] {
+  color: var(--mute);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: normal;
+}
+.ride-path-stop + .ride-path-stop { margin-top: var(--gap); }
+.ride-path-stop:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  left: -17px;
+  top: .675em;
+  height: calc(100% + var(--gap));
+  border-left: 2px dotted var(--marker);
+}
+.ride-path-stop::after {
+  content: "";
+  position: absolute;
+  left: -22px;
+  top: calc(.675em - 6px);
+  width: 12px;
+  height: 12px;
+  box-sizing: border-box;
+  background: var(--card);
+  border: 3px solid var(--marker);
+  border-radius: 50%;
+}
+.ride-path-stop[data-point="via"]::after { border: 2px solid var(--mute); }
+.ride-path-stop[data-point="to"]::after { border-radius: 50% 50% 0; transform: rotate(45deg); }
+.ride-path .ride-path-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.ride > .ride-path, .req > .ride-path, .routepreview .ride-path { margin-block: 10px; }
+.chips.route-shortcuts button { max-width: 100%; border-radius: 15px; }
+.route-shortcuts .ride-path-stop, .host-reminder-route .ride-path-stop { font-size: 14px; }
+.hero.ongoing .ride-path { --marker: white; }
+.hero.ongoing .ride-path-stop { color: white; }
+.hero.ongoing .ride-path-stop::after { background: var(--btn); }
